@@ -13,6 +13,14 @@
     --accent:#0f766e; --accent-soft:#e6f4f2; --warn:#b45309;
     --font:"PingFang SC","Microsoft YaHei","Noto Sans SC","Helvetica Neue",Arial,sans-serif;
   }
+  /* 水色花影：薄荷、雾蓝、淡紫与花粉，温柔清雅 */
+  [data-theme="shuise"]{
+    --bg:#f4f8f7; --card:#fdfeff; --side:#e8f1f2; --side-2:#d9e8e8;
+    --side-text:#52677e; --side-strong:#243b63; --side-dim:#8a9bae;
+    --ink:#263b5b; --ink-2:#586b82; --muted:#8696a8; --line:#d8e3e7;
+    --accent:#46747c; --accent-soft:#e4f2ef; --warn:#9a5d72;
+    --font:"Noto Serif SC","Songti SC",serif;
+  }
   /* 婉约：柔和的粉与墨，多写情与思 */
   [data-theme="wanyue"]{
     --bg:#fbf5f3; --card:#fffdfb; --side:#f7e9ec; --side-2:#f0d6dc;
@@ -909,6 +917,7 @@ const SCENE_IMG = {"深夜睡不着": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQ
   /* ---------- 主题 ---------- */
   const THEMES = [
     { id:'', name:'素白', color:'#f6f5f1', desc:'清晨的白纸，适合白天阅读' },
+    { id:'shuise', name:'水色花影', color:'linear-gradient(135deg,#9BCFC1 0 25%,#A4C4D1 25% 50%,#B9A0CF 50% 75%,#E4A9CD 75%)', desc:'薄荷、雾蓝与淡紫花粉，温柔清雅，像花影落在水面' },
     { id:'wanyue', name:'婉约', color:'#b5566a', desc:'柔和的粉与墨，多写情与思（如李清照、柳永）' },
     { id:'haofang', name:'豪放', color:'#b5482a', desc:'赭黄与墨色，气象开阔（如苏轼、辛弃疾）' },
     { id:'tianyuan', name:'田园', color:'#5b8c5a', desc:'草木的绿，平淡自然（如陶渊明、孟浩然）' },
@@ -918,6 +927,18 @@ const SCENE_IMG = {"深夜睡不着": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQ
   ];
   /* 每个主题的装饰插图（纯矢量图形，放在右下角且位于内容之下） */
   const DECOR = {
+    shuise: `<svg viewBox='0 0 300 240' xmlns='http://www.w3.org/2000/svg'>
+<path d='M38 238Q62 176 105 139M115 240Q122 155 164 94M205 240Q207 175 249 132' stroke='#9BCFC1' stroke-width='4' fill='none' stroke-linecap='round'/>
+<path d='M68 187Q36 166 39 143Q69 145 82 169M121 181Q150 156 175 165Q160 191 128 197M205 193Q232 170 258 180Q244 205 213 211' fill='#C2D6B4' opacity='.9'/>
+<path d='M95 212Q68 193 50 204Q65 226 96 226M167 214Q139 194 126 207Q142 228 172 229' fill='#A4C4D1' opacity='.85'/>
+<g fill='#B9A0CF' opacity='.9'><ellipse cx='164' cy='77' rx='13' ry='25'/><ellipse cx='164' cy='77' rx='13' ry='25' transform='rotate(72 164 94)'/><ellipse cx='164' cy='77' rx='13' ry='25' transform='rotate(144 164 94)'/><ellipse cx='164' cy='77' rx='13' ry='25' transform='rotate(216 164 94)'/><ellipse cx='164' cy='77' rx='13' ry='25' transform='rotate(288 164 94)'/></g>
+<circle cx='164' cy='94' r='8' fill='#F1C5D4'/>
+<g fill='#E4A9CD' opacity='.88'><ellipse cx='249' cy='118' rx='11' ry='21'/><ellipse cx='249' cy='118' rx='11' ry='21' transform='rotate(72 249 132)'/><ellipse cx='249' cy='118' rx='11' ry='21' transform='rotate(144 249 132)'/><ellipse cx='249' cy='118' rx='11' ry='21' transform='rotate(216 249 132)'/><ellipse cx='249' cy='118' rx='11' ry='21' transform='rotate(288 249 132)'/></g>
+<circle cx='249' cy='132' r='7' fill='#F1C5D4'/>
+<g fill='#F1C5D4' opacity='.9'><circle cx='105' cy='129' r='14'/><circle cx='91' cy='139' r='14'/><circle cx='105' cy='151' r='14'/><circle cx='119' cy='139' r='14'/></g>
+<circle cx='105' cy='140' r='7' fill='#B9A0CF'/>
+<g fill='#A4C4D1' opacity='.65'><circle cx='42' cy='91' r='5'/><circle cx='76' cy='62' r='3'/><circle cx='223' cy='65' r='4'/><circle cx='275' cy='86' r='3'/></g>
+</svg>`,
     wanyue: `<svg viewBox='0 0 300 240' xmlns='http://www.w3.org/2000/svg'>
 <path d='M70 240Q80 170 110 130M150 240Q140 160 170 100M230 240Q240 180 215 140' stroke='#4d7c4f' stroke-width='4' fill='none'/>
 <ellipse cx='90' cy='190' rx='18' ry='7' fill='#65a30d' transform='rotate(-30 90 190)'/>
