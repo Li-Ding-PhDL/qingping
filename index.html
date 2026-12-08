@@ -291,6 +291,44 @@
   #view-home .btn{font-size:16px; padding:11px 18px}
   .quick-cozy-art{display:block; width:150px; height:92px; margin:0 auto 12px}
 
+  /* 蘋友爱看：可持久收藏与表情回应的内容流 */
+  .feed-shell{max-width:860px; margin:0 auto}
+  .discover-intro{
+    display:flex; justify-content:space-between; align-items:center; gap:18px; margin-bottom:16px;
+    padding:20px 24px; border:1px solid var(--line); border-radius:12px; background:var(--accent-soft);
+  }
+  .discover-intro h3{font-size:22px; color:var(--ink); margin-bottom:4px}
+  .discover-intro p{font-size:14px; color:var(--ink-2)}
+  .feed-tabs{display:flex; gap:8px; flex-wrap:wrap}
+  .feed-tab{border:1px solid var(--line); background:var(--card); color:var(--ink-2); border-radius:999px; padding:7px 15px; font-size:14px}
+  .feed-tab.on{background:var(--accent); border-color:var(--accent); color:#fff}
+  .feed-compose{padding:18px 20px; margin-bottom:16px; background:var(--card); border:1px solid var(--line); border-radius:12px}
+  .feed-compose-head{display:flex; justify-content:space-between; gap:12px; align-items:center; margin-bottom:10px}
+  .feed-compose-head b{font-size:16px}
+  .feed-compose-head span{font-size:12px; color:var(--muted)}
+  .feed-compose-tools{display:flex; align-items:center; gap:10px; margin-top:10px; flex-wrap:wrap}
+  .feed-compose-tools select{width:auto; min-width:120px}
+  .feed-save-note{font-size:13px; color:var(--muted); margin-left:auto}
+  .feed-list{display:grid; gap:16px}
+  .feed-card{display:grid; grid-template-columns:190px minmax(0,1fr); overflow:hidden; background:var(--card); border:1px solid var(--line); border-radius:14px}
+  .feed-art{min-height:180px; background:var(--accent-soft)}
+  .feed-art svg{display:block; width:100%; height:100%; min-height:180px}
+  .feed-body{padding:20px 22px 16px}
+  .feed-meta{display:flex; justify-content:space-between; gap:12px; align-items:center; color:var(--muted); font-size:13px}
+  .feed-text{font-size:18px; line-height:1.9; color:var(--ink); margin:14px 0 12px; white-space:pre-wrap}
+  .feed-from{font-size:13px; color:var(--muted)}
+  .feed-actions{display:flex; align-items:center; gap:7px; flex-wrap:wrap; margin-top:16px; padding-top:12px; border-top:1px solid var(--line)}
+  .feed-action{
+    display:inline-flex; align-items:center; gap:5px; border:1px solid var(--line); background:transparent;
+    color:var(--ink-2); border-radius:999px; padding:5px 10px; font-size:13px; line-height:1.4;
+  }
+  .feed-action:hover,.feed-action.on{border-color:var(--accent); background:var(--accent-soft); color:var(--accent)}
+  .feed-action svg{width:16px; height:16px; fill:none; stroke:currentColor; stroke-width:1.8}
+  .feed-action.saved svg{fill:currentColor}
+  .feed-action .emoji{font-size:16px; line-height:1}
+  .feed-favorite{margin-left:auto}
+  .feed-empty{padding:42px 22px; text-align:center; color:var(--muted); background:var(--card); border:1px dashed var(--line); border-radius:12px; font-size:15px}
+
   @media (max-width:900px){
     .app.show{grid-template-columns:1fr}
     aside{position:static; height:auto}
@@ -308,6 +346,12 @@
     #view-home .quote{font-size:21px}
     #view-home .stat{padding:16px}
     #view-home .stat .num{font-size:32px}
+    .discover-intro{align-items:flex-start; flex-direction:column; padding:18px}
+    .feed-card{grid-template-columns:1fr}
+    .feed-art,.feed-art svg{min-height:130px; max-height:150px}
+    .feed-body{padding:18px}
+    .feed-text{font-size:17px}
+    .feed-favorite{margin-left:0}
   }
 </style>
 </head>
@@ -365,6 +409,7 @@
     <div class="group">
       <div class="group-title">社区</div>
       <nav class="nav">
+        <a href="#discover" data-view="discover">蘋友爱看</a>
         <a href="#whispers" data-view="whispers">心事墙</a>
         <a href="#comments" data-view="comments">评论区</a>
       </nav>
@@ -468,6 +513,7 @@
               <path d="M143 71h32l-5 25h-22z" fill="#B9A0CF"/>
             </svg>
             <div class="row" style="flex-direction:column;align-items:stretch">
+              <button class="btn" data-go="discover">逛逛蘋友爱看 →</button>
               <button class="btn" data-go="scenes">按场景阅读 →</button>
               <button class="btn" data-go="shelf">进入书房 →</button>
               <button class="btn" data-go="whispers">看看心事墙 →</button>
@@ -512,6 +558,30 @@
             <div class="card"><span class="tag">大学</span><h3>然后弄明白道理</h3><p>把感受放进思想里去拆解。</p></div>
             <div class="card"><span class="tag">读研</span><h3>最后看一个人</h3><p>看具体的人，怎样走完他的一生。</p></div>
           </div>
+        </div>
+      </section>
+
+      <!-- 蘋友爱看 -->
+      <section class="view" id="view-discover">
+        <div class="feed-shell">
+          <div class="discover-intro">
+            <div><h3>遇见一些同频的文字与生活</h3><p>慢慢翻阅，把喜欢的内容留下来。收藏和表情回应会一直在本机保留。</p></div>
+            <div class="feed-tabs" id="feedTabs">
+              <button class="feed-tab on" data-feed="recommend">推荐</button>
+              <button class="feed-tab" data-feed="favorites">收藏</button>
+              <button class="feed-tab" data-feed="mine">我的</button>
+            </div>
+          </div>
+          <div class="feed-compose">
+            <div class="feed-compose-head"><b>分享一小段此刻</b><span>仅保存在这台设备</span></div>
+            <textarea class="input" id="feedText" rows="3" maxlength="300" placeholder="一句喜欢的话、一个读书瞬间，或今天值得记住的小事……"></textarea>
+            <div class="feed-compose-tools">
+              <select class="input" id="feedTag" aria-label="动态分类"><option>书摘</option><option>阅读</option><option>日常</option><option>治愈</option></select>
+              <button class="btn primary" id="feedPublish">发布动态</button>
+              <span class="feed-save-note" id="feedNote">发布后可在「我的」中查看</span>
+            </div>
+          </div>
+          <div class="feed-list" id="feedList"></div>
         </div>
       </section>
 
@@ -711,6 +781,7 @@ const SCENE_IMG = {"深夜睡不着": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQ
     daily:['每日一句','一句话，陪你度过今天'],
     scenes:['按场景阅读','找到此刻的处境，再找书'],
     shelf:['书房','推荐的书与阅读线'],
+    discover:['蘋友爱看','翻阅同频的文字，留下喜欢的内容'],
     whispers:['心事墙','匿名写下没处说的话'],
     comments:['评论区','围绕一句话，说说你的想法'],
     reviews:['书评长文','用自己的话，讲一本书'],
@@ -730,6 +801,7 @@ const SCENE_IMG = {"深夜睡不着": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQ
     topBtn.style.display = (view === 'home' || view === 'daily') ? '' : 'none';
     window.scrollTo(0,0);
     if (view === 'comments') renderCmtTopic();
+    if (view === 'discover') renderDiscovery();
     if (view === 'reviews') renderReviews();
     if (view === 'share') renderShTopic();
   }
@@ -936,6 +1008,93 @@ const SCENE_IMG = {"深夜睡不着": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQ
       a.href = URL.createObjectURL(b); a.download = '青蘋集-每日一句-' + (shTopic + 1) + '.png';
       document.body.append(a); a.click(); a.remove();
     });
+  });
+  /* 蘋友爱看：收藏、表情回应和本机动态均长期保存 */
+  const FEED_REACTIONS = [
+    { id:'love', icon:'❤️', label:'喜欢' },
+    { id:'tea', icon:'🍵', label:'治愈' },
+    { id:'read', icon:'📖', label:'想读' }
+  ];
+  const FEED_SAMPLES = [
+    { id:'sample-1', tag:'书摘', text:'“正是你为你的玫瑰花费的时光，才使你的玫瑰变得如此重要。”\n今天重读这一句，还是想把它认真抄下来。', from:'晚风书房', time:'今天 08:30', art:'rose', reactions:{love:18,tea:9,read:12} },
+    { id:'sample-2', tag:'阅读', text:'雨天窗边，读了几页《边城》。故事走得很慢，屋外的雨也很慢，忽然觉得今天不必急着完成什么。', from:'临窗读书的人', time:'昨天 21:16', art:'rain', reactions:{love:15,tea:21,read:7} },
+    { id:'sample-3', tag:'日常', text:'把书桌收拾出一小块空地，泡了热茶，给绿植浇了水。普通的一天，也值得留下一个小小的坐标。', from:'一杯温茶', time:'12 月 6 日', art:'desk', reactions:{love:20,tea:16,read:3} },
+    { id:'sample-4', tag:'治愈', text:'傍晚看到很淡很淡的晚霞。没有拍出它原来的颜色，但那一刻的安静已经留在心里了。', from:'追云的人', time:'12 月 5 日', art:'sunset', reactions:{love:24,tea:19,read:2} }
+  ];
+  const FEED_ART = {
+    rose:`<svg viewBox="0 0 190 180" xmlns="http://www.w3.org/2000/svg"><rect width="190" height="180" fill="#F8EEF2"/><circle cx="145" cy="38" r="24" fill="#F1C5D4" opacity=".65"/><path d="M95 157V75M95 112Q65 96 57 72M95 126Q124 108 135 82" stroke="#7FA27B" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M57 72q25-7 30 17q-23 7-30-17M135 82q-25-6-28 18q23 5 28-18" fill="#C2D6B4"/><g fill="#E4A9CD"><circle cx="95" cy="57" r="22"/><circle cx="77" cy="66" r="20"/><circle cx="113" cy="66" r="20"/><circle cx="95" cy="78" r="21"/></g><circle cx="95" cy="67" r="12" fill="#F1C5D4"/><path d="M35 156h120" stroke="#C9AEBB" stroke-width="3" stroke-linecap="round"/></svg>`,
+    rain:`<svg viewBox="0 0 190 180" xmlns="http://www.w3.org/2000/svg"><rect width="190" height="180" fill="#E8F1F5"/><rect x="31" y="19" width="128" height="105" rx="8" fill="#F8FBFC" stroke="#A4C4D1" stroke-width="4"/><path d="M95 20v104M32 70h126" stroke="#A4C4D1" stroke-width="3"/><g stroke="#7CA4BA" stroke-width="3" stroke-linecap="round"><path d="M49 35l-7 15M77 82l-7 15M119 36l-7 15M143 85l-7 15"/></g><path d="M31 126q35-24 66 0q31-20 63 0v21H31z" fill="#C2D6B4" opacity=".8"/><path d="M48 148q24-10 48 2v20q-24-9-48-2zM96 150q23-11 46-3v21q-23-7-46 2z" fill="#FFFCF5" stroke="#8098AA" stroke-width="2"/></svg>`,
+    desk:`<svg viewBox="0 0 190 180" xmlns="http://www.w3.org/2000/svg"><rect width="190" height="180" fill="#FBF2E7"/><circle cx="145" cy="38" r="22" fill="#F6D8A8"/><path d="M22 130h146l12 30H10z" fill="#D7B58F"/><path d="M34 122q25-9 49 2v27q-24-8-49-2zM83 124q25-9 49-2v27q-25-8-49 2z" fill="#FFFCF5" stroke="#8098AA" stroke-width="2.5"/><path d="M110 87h34v27q0 14-17 14t-17-14z" fill="#F1C5D4" stroke="#9C7C68" stroke-width="3"/><path d="M144 93q17 0 13 13q-3 9-13 7M119 78q-6-9 1-17M132 78q-6-9 1-17" stroke="#9C7C68" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M52 113q-2-39 12-62M62 77q-24-2-22-20q22-1 26 14M62 64q5-23 24-23q0 21-19 29" fill="#C2D6B4" stroke="#7FA27B" stroke-width="2.5"/><path d="M42 106h40l-6 31H48z" fill="#B9A0CF"/></svg>`,
+    sunset:`<svg viewBox="0 0 190 180" xmlns="http://www.w3.org/2000/svg"><rect width="190" height="180" fill="#F3EAF5"/><circle cx="98" cy="76" r="38" fill="#F1C5D4"/><path d="M0 103q47-28 95 0q46-26 95 0v77H0z" fill="#B9A0CF" opacity=".65"/><path d="M0 124q45-22 91 0q48-23 99 0v56H0z" fill="#A4C4D1" opacity=".75"/><path d="M0 145q52-18 98 0q48-17 92 0v35H0z" fill="#9BCFC1"/><g fill="#FFF" opacity=".8"><circle cx="37" cy="37" r="3"/><circle cx="142" cy="27" r="4"/><circle cx="159" cy="54" r="2.5"/></g></svg>`,
+    plain:`<svg viewBox="0 0 190 180" xmlns="http://www.w3.org/2000/svg"><rect width="190" height="180" fill="#EDF5F2"/><circle cx="95" cy="80" r="48" fill="#C2D6B4" opacity=".55"/><path d="M48 54q46-14 92 0v82q-46-14-92 0z" fill="#FFFCF5" stroke="#8098AA" stroke-width="3"/><path d="M95 51v82M60 70q15-3 27 1M60 83q15-3 27 1M103 71q14-4 27-1M103 84q14-4 27-1" stroke="#A4C4D1" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="145" cy="40" r="9" fill="#E4A9CD"/><circle cx="42" cy="139" r="7" fill="#B9A0CF"/></svg>`
+  };
+  let feedFilter = 'recommend';
+  let feedFavorites = load('qp-discovery-favorites', []);
+  if (!Array.isArray(feedFavorites)) feedFavorites = [];
+  let feedReactionState = load('qp-discovery-reactions', {});
+  if (!feedReactionState || typeof feedReactionState !== 'object' || Array.isArray(feedReactionState)) feedReactionState = {};
+  function allFeedPosts(){
+    const mine = load('qp-discovery-posts', []);
+    return [...(Array.isArray(mine) ? mine : []), ...FEED_SAMPLES];
+  }
+  function feedCard(post){
+    const card = el('article', 'feed-card');
+    const art = el('div', 'feed-art'); art.innerHTML = FEED_ART[post.art] || FEED_ART.plain;
+    const body = el('div', 'feed-body');
+    const meta = el('div', 'feed-meta');
+    meta.append(el('span', 'tag', post.tag), el('span', null, post.time || '刚刚'));
+    const text = el('div', 'feed-text', post.text);
+    const from = el('div', 'feed-from', '—— ' + (post.from || '匿名'));
+    const actions = el('div', 'feed-actions');
+    FEED_REACTIONS.forEach(r => {
+      const active = feedReactionState[post.id] === r.id;
+      const b = el('button', 'feed-action' + (active ? ' on' : ''));
+      b.type = 'button'; b.title = r.label; b.setAttribute('aria-pressed', active ? 'true' : 'false');
+      b.append(el('span', 'emoji', r.icon), el('span', null, String((post.reactions && post.reactions[r.id] || 0) + (active ? 1 : 0))));
+      b.addEventListener('click', () => {
+        feedReactionState[post.id] = active ? '' : r.id;
+        save('qp-discovery-reactions', feedReactionState); renderDiscovery();
+      });
+      actions.append(b);
+    });
+    const saved = feedFavorites.includes(post.id);
+    const fav = el('button', 'feed-action feed-favorite' + (saved ? ' saved on' : ''));
+    fav.type = 'button'; fav.setAttribute('aria-pressed', saved ? 'true' : 'false');
+    fav.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4z" stroke-linejoin="round"/></svg><span></span>';
+    fav.querySelector('span').textContent = saved ? '已收藏' : '收藏';
+    fav.addEventListener('click', () => {
+      feedFavorites = saved ? feedFavorites.filter(id => id !== post.id) : [...feedFavorites, post.id];
+      save('qp-discovery-favorites', feedFavorites); renderDiscovery();
+    });
+    actions.append(fav); body.append(meta, text, from, actions); card.append(art, body);
+    return card;
+  }
+  function renderDiscovery(){
+    document.querySelectorAll('[data-feed]').forEach(b => b.classList.toggle('on', b.dataset.feed === feedFilter));
+    let posts = allFeedPosts();
+    if (feedFilter === 'favorites') posts = posts.filter(p => feedFavorites.includes(p.id));
+    if (feedFilter === 'mine') posts = posts.filter(p => p.mine);
+    const list = document.getElementById('feedList'); list.innerHTML = '';
+    if (!posts.length){
+      const msg = feedFilter === 'favorites' ? '还没有收藏内容。遇到喜欢的文字，点一下「收藏」就会留在这里。' : '还没有发布动态。写下第一段此刻，它会一直保存在本机。';
+      list.append(el('div', 'feed-empty', msg)); return;
+    }
+    posts.forEach(p => list.append(feedCard(p)));
+  }
+  document.getElementById('feedTabs').addEventListener('click', e => {
+    const b = e.target.closest('[data-feed]'); if (!b) return;
+    feedFilter = b.dataset.feed; renderDiscovery();
+  });
+  document.getElementById('feedPublish').addEventListener('click', () => {
+    const raw = document.getElementById('feedText').value;
+    const err = textError(raw, 300), note = document.getElementById('feedNote');
+    if (err){ note.textContent = err; return; }
+    const mine = load('qp-discovery-posts', []);
+    const posts = Array.isArray(mine) ? mine : [];
+    posts.unshift({ id:'local-' + Date.now(), tag:document.getElementById('feedTag').value, text:raw.trim(), from:who(), time:new Date().toLocaleDateString('zh-CN'), art:'plain', mine:true, reactions:{love:0,tea:0,read:0} });
+    save('qp-discovery-posts', posts);
+    document.getElementById('feedText').value = '';
+    note.textContent = '已发布，并长期保存在本机'; feedFilter = 'mine'; renderDiscovery();
   });
   /* 初始化 */
   renderNoteTags();
